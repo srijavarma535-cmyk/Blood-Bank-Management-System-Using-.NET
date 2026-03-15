@@ -1,0 +1,15 @@
+@model IEnumerable<BloodBank.Models.Request>
+<h3>Requests</h3>
+<table class="table">
+  <thead><tr><th>Requested On</th><th>Blood Group</th><th>Units</th><th>Status</th></tr></thead>
+  <tbody>
+    @foreach(var r in Model){
+      <tr>
+        <td>@r.RequestedOn</td>
+        <td>@r.BloodGroup</td>
+        <td>@r.UnitsRequested</td>
+        <td>@r.Status</td>
+      </tr>
+    }
+  </tbody>
+</table>

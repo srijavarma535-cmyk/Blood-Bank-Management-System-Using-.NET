@@ -1,0 +1,10 @@
+@model IEnumerable<BloodBank.Models.InventoryItem>
+<h3>Inventory</h3>
+<table class="table">
+  <thead><tr><th>Blood Group</th><th>Units</th></tr></thead>
+  <tbody>
+  @foreach(var item in Model){
+    <tr><td>@item.BloodGroup</td><td>@item.UnitsAvailable</td></tr>
+  }
+  </tbody>
+</table>

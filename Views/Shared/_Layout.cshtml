@@ -1,0 +1,65 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blood Bank</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="/css/site.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white">
+      <div class="container">
+        <a class="navbar-brand" asp-controller="Home" asp-action="Index">BloodBank</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Inventory" asp-action="Index">Inventory</a></li>
+            <li class="nav-item"><a class="nav-link" asp-controller="Requests" asp-action="Index">Requests</a></li>
+            @if (User.IsInRole("Donor"))
+            {
+                <li class="nav-item"><a class="nav-link" asp-controller="Donations" asp-action="Create">Record Donation</a></li>
+            }
+            @if (User.IsInRole("Recipient"))
+            {
+                <li class="nav-item"><a class="nav-link" asp-controller="Requests" asp-action="Create">Request Blood</a></li>
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">Admin</a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" asp-controller="Inventory" asp-action="Manage">Manage Inventory</a></li>
+                    </ul>
+                </li>
+            }
+          </ul>
+          <ul class="navbar-nav">
+            @if (SignInManager.IsSignedIn(User))
+            {
+                <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index">Hello @UserManager.GetUserName(User)</a></li>
+                <li class="nav-item"><form asp-area="Identity" asp-page="/Account/Logout" method="post" class="d-inline"><button type="submit" class="btn btn-link nav-link">Logout</button></form></li>
+            }
+            else
+            {
+                <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Login</a></li>
+                <li class="nav-item"><a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Register</a></li>
+            }
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container py-4">
+      @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

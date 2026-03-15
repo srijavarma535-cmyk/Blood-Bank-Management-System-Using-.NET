@@ -1,0 +1,6 @@
+.card { border: 0; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,.05); }
+.navbar { box-shadow: 0 5px 20px rgba(0,0,0,.06); background: #fff; }
+body { background: #f6f7fb; }
+h2,h6 { margin: 0; }
+.table { background: #fff; border-radius: .75rem; overflow: hidden; }
+.btn { border-radius: .75rem; }
